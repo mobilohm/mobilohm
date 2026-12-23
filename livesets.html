@@ -1,302 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mobil'Ohm - Live Sets</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Courier New', monospace;
-            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-            color: #e0e0e0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-        }
-
-        header {
-            text-align: center;
-            margin: 40px 0 60px 0;
-        }
-
-        h1 {
-            font-size: 3.5em;
-            color: #00d4ff;
-            text-transform: uppercase;
-            letter-spacing: 8px;
-            margin-bottom: 10px;
-            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
-        }
-
-        .tagline {
-            font-size: 1.2em;
-            color: #888;
-            letter-spacing: 3px;
-        }
-
-        .grid-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            max-width: 1400px;
-            width: 100%;
-            margin: 0 auto;
-        }
-
-        .genre-cell {
-            position: relative;
-            aspect-ratio: 1;
-            overflow: hidden;
-            border: 2px solid #444;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .genre-cell:hover {
-            transform: scale(1.05);
-            border-color: #00d4ff;
-            box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
-        }
-
-        .genre-cell img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: opacity 0.3s ease;
-        }
-
-        .genre-cell:hover img {
-            opacity: 0.7;
-        }
-
-        .genre-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.6) 60%, transparent 100%);
-            padding: 20px;
-            transform: translateY(0);
-            transition: transform 0.3s ease;
-        }
-
-        .genre-cell:hover .genre-overlay {
-            transform: translateY(-5px);
-        }
-
-        .genre-title {
-            font-size: 1.4em;
-            color: #00d4ff;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 5px;
-        }
-
-        .genre-subtitle {
-            font-size: 0.9em;
-            color: #aaa;
-            font-style: italic;
-        }
-
-        /* News/Updates Section */
-        .news-section {
-            max-width: 1400px;
-            width: 100%;
-            margin: 80px auto 40px auto;
-        }
-
-        .section-header {
-            font-size: 2em;
-            color: #00d4ff;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            margin-bottom: 30px;
-            text-align: center;
-            border-bottom: 2px solid #444;
-            padding-bottom: 15px;
-        }
-
-        .news-table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0;
-            background: rgba(0, 0, 0, 0.3);
-            border: 2px solid #444;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        .news-table thead {
-            background: rgba(0, 212, 255, 0.1);
-        }
-
-        .news-table th {
-            padding: 15px;
-            text-align: left;
-            color: #00d4ff;
-            font-size: 1.1em;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            border-bottom: 2px solid #444;
-        }
-
-        .news-table td {
-            padding: 20px 15px;
-            border-bottom: 1px solid #333;
-            vertical-align: top;
-        }
-
-        .news-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .news-table tr:hover {
-            background: rgba(0, 212, 255, 0.05);
-        }
-
-        .news-date {
-            color: #00d4ff;
-            font-weight: bold;
-            white-space: nowrap;
-            width: 120px;
-        }
-
-        .news-category {
-            color: #888;
-            text-transform: uppercase;
-            font-size: 0.85em;
-            white-space: nowrap;
-            width: 130px;
-        }
-
-        .news-content {
-            color: #e0e0e0;
-            line-height: 1.6;
-        }
-
-        .news-content strong {
-            color: #00d4ff;
-        }
-
-        .news-content a {
-            color: #00d4ff;
-            text-decoration: none;
-            border-bottom: 1px dotted #00d4ff;
-        }
-
-        .news-content a:hover {
-            color: #fff;
-            border-bottom: 1px solid #fff;
-        }
-
-        footer {
-            margin-top: 80px;
-            text-align: center;
-            color: #666;
-            font-size: 0.9em;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 1200px) {
-            .grid-container {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .grid-container {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 15px;
-            }
-
-            h1 {
-                font-size: 2.5em;
-                letter-spacing: 4px;
-            }
-
-            .genre-title {
-                font-size: 1.1em;
-            }
-
-            .section-header {
-                font-size: 1.5em;
-            }
-
-            .news-table {
-                font-size: 0.9em;
-            }
-
-            .news-table th,
-            .news-table td {
-                padding: 10px;
-            }
-
-            /* Stack table on mobile */
-            .news-table thead {
-                display: none;
-            }
-
-            .news-table tr {
-                display: block;
-                margin-bottom: 20px;
-                border: 1px solid #444;
-                border-radius: 8px;
-                padding: 15px;
-            }
-
-            .news-table td {
-                display: block;
-                border: none;
-                padding: 5px 0;
-            }
-
-            .news-date,
-            .news-category {
-                width: auto;
-                display: inline-block;
-                margin-right: 15px;
-            }
-
-            .news-content {
-                margin-top: 10px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .grid-container {
-                grid-template-columns: 1fr;
-            }
-
-            h1 {
-                font-size: 2em;
-            }
-        }
-    </style>
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobil'Ohm - Live Sets</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;600&display=swap" rel="stylesheet">
 <style>
-.genre-text{font-family:'Exo 2',sans-serif;font-size:0.8rem;line-height:1.45;color:#fff;margin-top:8px;}
-.genre-overlay{max-height:100%;overflow-y:auto;box-sizing:border-box;}
-@media (hover:hover){.genre-text{display:none;}.genre-cell:hover .genre-text{display:block;}.genre-cell:hover .genre-overlay{top:0;background:rgba(0,0,0,0.85);transform:none;}}
-@media (max-width:700px){.grid-container{grid-template-columns:1fr !important;}}
+body{margin:0;padding:20px;background:#0a0a12;color:#eee;font-family:'Exo 2',sans-serif;text-align:center;}
+a{color:#00d4ff;}
+.logo{width:120px;border-radius:10px;}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:16px 0 24px;}
+nav a{width:72px;text-decoration:none;font-size:0.75rem;color:#bbb;}
+nav img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:2px solid #444;display:block;margin:0 auto 4px;}
+nav a:hover img{border-color:#00d4ff;}
+main{max-width:1050px;min-height:70vh;margin:0 auto;padding:40px 24px;box-sizing:border-box;border:2px solid #333;border-radius:12px;background:linear-gradient(rgba(10,10,18,0.86),rgba(10,10,18,0.86)),url('images/live.jpg') center/cover;}
+h1{color:#00d4ff;text-transform:uppercase;letter-spacing:3px;}
+main p{max-width:640px;margin:16px auto;line-height:1.7;font-weight:300;}
+.soon{color:#888;font-style:italic;}
 </style>
 </head>
 <body>
-    <header>
-        <a href="index.html"><img src="images/moblogo.jpg" alt="Mobil'Ohm" style="width:min(220px,60vw);height:auto;border-radius:12px;"></a>
-        <p style="margin:12px 0 24px;"><a href="index.html" style="color:#00d4ff;">← Back to home</a></p>
-    </header>
-    <section style="max-width:700px;margin:0 auto 40px;padding:0 20px;text-align:center;">
-        <h2 style="color:#00d4ff;text-transform:uppercase;letter-spacing:2px;">Live Sets</h2>
-        <ul style="list-style:none;padding:0;">
+<a href="index.html"><img class="logo" src="images/moblogo.jpg" alt="Mobil'Ohm home"></a>
+<nav><a href="dub-techno.html"><img src="images/dub-techno.jpg" alt=""><span>Dub Techno</span></a><a href="forest.html"><img src="images/forest.jpg" alt=""><span>Psy Forest</span></a><a href="techno.html"><img src="images/techno.jpg" alt=""><span>Techno</span></a><a href="dark-psy.html"><img src="images/downtempo.jpg" alt=""><span>Dark Psy</span></a><a href="studio.html"><img src="images/studio.jpg" alt=""><span>Studio</span></a></nav>
+<main>
+<h1>Live Sets</h1>
+
+<ul style="list-style:none;padding:0;">
             <!-- To add a set: copy the line below and change the link and name -->
             <li style="margin:12px 0;"><a href="https://hearthis.at/djvx/" target="_blank" rel="noopener" style="color:#fff;">▶ DJ VX on hearthis.at</a></li>
         </ul>
@@ -316,7 +45,7 @@
           })
           .catch(() => {});
         </script>
-    </section>
+</main>
 <!-- CONSTRUCTION OVERLAY START -->
 <div style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.25);pointer-events:none;">
     <div style="transform:rotate(-12deg);padding:16px 32px;border:3px solid rgba(255,255,255,0.7);border-radius:12px;color:rgba(255,255,255,0.8);font:bold clamp(1.5rem,6vw,4rem)/1.2 sans-serif;text-align:center;text-transform:uppercase;">Site under construction</div>

@@ -341,6 +341,13 @@
     }
 }
     </style>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400&display=swap" rel="stylesheet">
+<style>
+.genre-text{font-family:'Exo 2',sans-serif;font-size:0.8rem;line-height:1.45;color:#fff;margin-top:8px;}
+.genre-overlay{max-height:100%;overflow-y:auto;box-sizing:border-box;}
+@media (hover:hover){.genre-text{display:none;}.genre-cell:hover .genre-text{display:block;}.genre-cell:hover .genre-overlay{top:0;background:rgba(0,0,0,0.85);transform:none;}}
+@media (max-width:700px){.grid-container{grid-template-columns:1fr !important;}}
+</style>
 </head>
 <body>
     <header>
@@ -355,6 +362,7 @@
             <div class="genre-overlay">
                 <div class="genre-title">Dub Techno</div>
                 <div class="genre-subtitle">Deep • Atmospheric</div>
+                <p class="genre-text">A deep, hypnotic meeting of Detroit techno and Jamaican dub, born in Berlin in the early 1990s. Basic Channel set the blueprint: muted chords, heavy echo, vinyl hiss and sub-bass, around 115–130 BPM. Deepchord, Fluxion and Deadbeat later carried it into more textured territory.</p>
             </div>
         </a>
 
@@ -364,6 +372,7 @@
             <div class="genre-overlay">
                 <div class="genre-title">Psy Forest</div>
                 <div class="genre-subtitle">Organic • Psychedelic</div>
+                <p class="genre-text">An organic, nocturnal style, typically 145–160 BPM, that took shape in the 2000s from the darker side of psytrance. Chirps, croaks and liquid textures twist over a tight kick and bass. Immersion matters more than melody. Russia, Finland and Serbia helped shape it.</p>
             </div>
         </a>
 
@@ -373,15 +382,17 @@
             <div class="genre-overlay">
                 <div class="genre-title">Techno</div>
                 <div class="genre-subtitle">Driving • Hypnotic</div>
+                <p class="genre-text">Born in mid-1980s Detroit with Juan Atkins, Derrick May and Kevin Saunderson, blending electro, funk and European synth music. Repetitive, machine-driven and usually 120–150 BPM. After 1989, Berlin became a second home, and the sound branched into minimal, hard and dub forms.</p>
             </div>
         </a>
 
-        <!-- Cell 5: Downtempo -->
-        <a href="downtempo.html" class="genre-cell">
-            <img src="images/downtempo.jpg" alt="Downtempo">
+        <!-- Cell 5: Dark Psy -->
+        <a href="dark-psy.html" class="genre-cell">
+            <img src="images/downtempo.jpg" alt="Dark Psy">
             <div class="genre-overlay">
-                <div class="genre-title">Downtempo</div>
-                <div class="genre-subtitle">Chilled • Groovy</div>
+                <div class="genre-title">Dark Psy</div>
+                <div class="genre-subtitle">Intense • Nocturnal</div>
+                <p class="genre-text">The intense, late-night face of psytrance, often 148 BPM and above. It emerged around 2000, with Russia and Germany as key centres. Dense layers, distorted effects, eerie atmospheres and relentless bass define it. Xenomorph, Kindzadza and Parasense are reference points.</p>
             </div>
         </a>
 
